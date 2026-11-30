@@ -1,244 +1,226 @@
-  <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>إذاعات القرآن الكريم</title>
-
-  <style>
-    :root {
-      --paper: #f5f2e9;
-      --ink: #1d2923;
-      --green: #345b48;
-      --muted: #777b70;
-      --line: #dcd9cf;
-      --white: #fffef9;
-    }
-
-    * { box-sizing: border-box; }
-    html, body { background: var(--paper); }
-    body { margin: 0; }
-
-    #app {
-      min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Tahoma, Arial, sans-serif;
-    }
-
-    .wrap {
-      width: min(1100px, 91%);
-      margin: auto;
-    }
-
-    header {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: bold;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--green);
-      color: white;
-      font-size: 21px;
-    }
-
-    .live {
-      color: var(--green);
-      font-size: 13px;
-    }
-
-    .hero {
-      padding: 55px 0 35px;
-    }
-
-    .eyebrow {
-      color: var(--green);
-      font-size: 13px;
-    }
-
-    h1 {
-      margin: 12px 0;
-      font-size: clamp(40px, 7vw, 68px);
-      font-weight: 500;
-    }
-
-    .intro {
-      color: var(--muted);
-      line-height: 1.9;
-    }
-
-    .player {
-      background: var(--green);
-      color: white;
-      padding: 22px;
-      margin-top: 25px;
-    }
-
-    .player-label {
-      color: #dce6dc;
-      font-size: 13px;
-    }
-
-    #currentStation {
-      margin: 10px 0 16px;
-      font-size: 20px;
-    }
-
-    audio {
-      width: 100%;
-      height: 42px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin: 38px 0 18px;
-      padding-bottom: 13px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 500;
-    }
-
-    #stationSearch {
-      width: min(320px, 55%);
-      padding: 11px 13px;
-      border: 1px solid var(--line);
-      background: var(--white);
-      font: inherit;
-      outline-color: var(--green);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 13px;
-      padding-bottom: 50px;
-    }
-
-    .station-card {
-      min-height: 115px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 17px;
-      border: 1px solid var(--line);
-      background: var(--white);
-    }
-
-    .station-name {
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .station-category {
-      display: block;
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .station-card button {
-      flex: 0 0 auto;
-      padding: 9px 11px;
-      border: 0;
-      background: var(--green);
-      color: white;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .station-card button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    #message {
-      padding: 18px 0;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    footer {
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 720px) {
-      .cards { grid-template-columns: 1fr; }
-      .section-head {
-        align-items: stretch;
-        flex-direction: column;
-      }
-      #stationSearch { width: 100%; }
-    }
-  </style>
-</head><body>
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إذاعات القرآن الكريم</title>
+<meta name="theme-color" content="#1f4d3c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="القرآن الكريم">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  .site-tabs { display:flex; gap:8px; justify-content:center; padding:14px 12px 0; background:#f5f2e9; }
-  .site-tabs button { padding:10px 20px; border:1px solid #dcd9cf; background:#fffef9; color:#1d2923; font:inherit; cursor:pointer; }
-  .site-tabs button.active { background:#345b48; color:#fff; border-color:#345b48; }
-  #pane-azkar iframe { width:100%; height:calc(100vh - 60px); border:0; display:block; }
+  :root {
+    --paper: #f6f1e7;
+    --surface: #fffcf5;
+    --soft: #ece6d8;
+    --ink: #17231d;
+    --ink-2: #4b5a52;
+    --ink-3: #7b877f;
+    --emerald: #1f4d3c;
+    --on-emerald: #ffffff;
+    --brass: #a9793a;
+    --line: #e2d9c6;
+    --shadow: 0 -10px 30px rgba(23,35,29,.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1612; --surface: #17211c; --soft: #1b2820;
+      --ink: #ebe6d6; --ink-2: #b7c1b9; --ink-3: #8b978f;
+      --emerald: #8cc2a7; --on-emerald: #0f1612;
+      --brass: #d7a95c; --line: #26332b;
+      --shadow: 0 -10px 30px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1612; --surface: #17211c; --soft: #1b2820;
+    --ink: #ebe6d6; --ink-2: #b7c1b9; --ink-3: #8b978f;
+    --emerald: #8cc2a7; --on-emerald: #0f1612;
+    --brass: #d7a95c; --line: #26332b;
+    --shadow: 0 -10px 30px rgba(0,0,0,.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { background: var(--paper); color: var(--ink); margin: 0; }
+  body {
+    font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+    font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; border-radius: 8px; }
+  .display { font-family: Amiri, "Traditional Arabic", serif; }
+
+  /* Header + segmented tabs */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top);
+  }
+  .top-in {
+    width: min(760px, 92%); margin: auto;
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-family: Amiri, serif; font-size: 21px; font-weight: 700; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .live::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--brass);
+  }
+  .seg {
+    width: min(760px, 92%); margin: 0 auto 12px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 4px; border-radius: 12px; background: var(--soft);
+  }
+  .seg button {
+    padding: 9px 12px; border: 0; border-radius: 9px;
+    background: transparent; color: var(--ink-2);
+    font-size: 15px; font-weight: 500; cursor: pointer;
+  }
+  .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+  /* Radio pane */
+  #pane-radio { padding-bottom: 150px; }
+  .wrap { width: min(760px, 92%); margin: auto; }
+  .hero { padding: 36px 0 8px; }
+  h1 { font-family: Amiri, serif; font-size: clamp(38px, 9vw, 54px); font-weight: 700; line-height: 1.2; margin: 0; }
+  .lede { margin: 10px 0 0; color: var(--ink-2); font-size: 17px; }
+
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    margin-top: 34px; flex-wrap: wrap;
+  }
+  h2 { font-family: Amiri, serif; font-size: 26px; font-weight: 700; margin: 0; }
+  #count { font-size: 13px; color: var(--ink-3); }
+
+  .search { position: relative; margin-top: 14px; }
+  .search svg {
+    position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--ink-3); pointer-events: none;
+  }
+  #stationSearch {
+    width: 100%; height: 46px; padding: 0 44px 0 16px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); font-size: 15px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  #stationSearch::placeholder { color: var(--ink-3); }
+  #stationSearch:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px color-mix(in srgb, var(--emerald) 18%, transparent); }
+  #stationSearch::-webkit-search-cancel-button { cursor: pointer; }
+
+  #message { color: var(--ink-3); padding: 18px 0; font-size: 15px; }
+
+  .list { list-style: none; margin: 10px 0 0; padding: 0; }
+  .row {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row.on::before {
+    content: ""; position: absolute;
+    inset-inline-start: -14px; top: 12px; bottom: 12px;
+    width: 3px; border-radius: 3px; background: var(--brass);
+  }
+  .play {
+    flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--emerald);
+    transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .play:hover { border-color: var(--emerald); }
+  .play[aria-pressed="true"] { background: var(--emerald); color: var(--on-emerald); border-color: var(--emerald); }
+  .info { flex: 1; min-width: 0; }
+  .name-line { display: flex; align-items: center; gap: 8px; }
+  .name { font-family: Amiri, serif; font-size: 19px; font-weight: 700; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+  .meta { font-size: 13px; color: var(--ink-3); margin-top: 1px; }
+
+  .eq { display: none; align-items: flex-end; gap: 2px; height: 14px; flex: 0 0 auto; color: var(--brass); }
+  .row.live .eq { display: inline-flex; }
+  .eq b { display: block; width: 3px; height: 4px; border-radius: 2px; background: currentColor; animation: eq 1.1s ease-in-out infinite; }
+  .eq b:nth-child(2) { animation-delay: .2s; }
+  .eq b:nth-child(3) { animation-delay: .4s; }
+  @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+
+  .colophon { margin: 34px 0 0; text-align: center; color: var(--ink-3); font-size: 13px; }
+
+  /* Now-playing dock */
+  .dock {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+    background: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--shadow);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .dock-in { width: min(760px, 100%); margin: auto; display: flex; align-items: center; gap: 14px; }
+  .dock-btn {
+    flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; border: 0;
+    display: grid; place-items: center; cursor: pointer;
+    background: var(--emerald); color: var(--on-emerald);
+  }
+  .dock-btn:disabled { opacity: .35; cursor: default; }
+  .dock-text { min-width: 0; flex: 1; }
+  .dock-title { font-family: Amiri, serif; font-size: 18px; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dock-status { font-size: 13px; color: var(--ink-3); min-height: 1.4em; }
+  #radio { display: none; }
+
+  /* Azkar pane */
+  #pane-azkar iframe { width: 100%; height: calc(100vh - 118px); border: 0; display: block; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
-<nav class="site-tabs">
-  <button id="tabRadio" class="active" type="button">الإذاعات</button>
-  <button id="tabAzkar" type="button">الأذكار</button>
-</nav>
-<div id="pane-radio"><div dir="rtl" lang="ar" id="app">
-  <header class="wrap">
-    <div class="brand">
-      <span class="brand-mark">۞</span>
-      <span>إذاعات القرآن الكريم</span>
+</head><body>
+<header class="top">
+  <div class="top-in">
+    <span class="brand">إذاعات القرآن الكريم</span>
+    <span class="live">بث مباشر</span>
+  </div>
+  <nav class="seg" role="tablist">
+    <button id="tabRadio" class="active" type="button">الإذاعات</button>
+    <button id="tabAzkar" type="button">الأذكار</button>
+  </nav>
+</header>
+
+<div id="pane-radio"><main class="wrap">
+  <section class="hero">
+    <h1>أنصت بقلبك.</h1>
+    <p class="lede">اختر قارئك أو إذاعتك واضغط تشغيل.</p>
+  </section>
+
+  <div class="section-head">
+    <h2>الإذاعات</h2>
+    <span id="count"></span>
+  </div>
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="stationSearch" type="search" placeholder="ابحث عن إذاعة أو قارئ" aria-label="بحث في الإذاعات">
+  </div>
+  <div id="message"></div>
+  <ul class="list" id="stationList"></ul>
+  <p class="colophon">نسأل الله القبول والنفع</p>
+</main>
+
+<div class="dock" role="region" aria-label="المشغّل">
+  <div class="dock-in">
+    <button id="dockBtn" class="dock-btn" type="button" disabled aria-label="تشغيل"></button>
+    <div class="dock-text">
+      <div class="dock-title" id="currentStation">اختر إذاعة من القائمة</div>
+      <div class="dock-status" id="dockStatus"></div>
     </div>
-    <span class="live">● بث مباشر</span>
-  </header>
+  </div>
+  <audio id="radio" preload="none"></audio>
+</div>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">استمع أينما كنت</div>
-      <h1>أنصت بقلبك.</h1>
-      <p class="intro">اختار إذاعتك من القائمة واضغط تشغيل.</p>
-
-      <div class="player">
-        <div class="player-label">المشغّل</div>
-        <div id="currentStation">جاري تحميل قائمة الإذاعات…</div>
-        <audio id="radio" controls preload="none"></audio>
-      </div>
-
-      <div class="section-head">
-        <h2>قائمة الإذاعات</h2>
-        <input id="stationSearch" type="search" placeholder="ابحث عن إذاعة أو قارئ">
-      </div>
-
-      <div id="message">جاري تحميل القائمة…</div>
-      <div class="cards" id="stationList"></div>
-    </section>
-  </main>
-
-  <footer class="wrap">إذاعة القرآن الكريم — نسأل الله القبول والنفع</footer>
-
-  <script>
-    const Stations = [
+<script>
+      const Stations = [
     ["إذاعة صور من حياة الصحابة رضوان الله عليهم","sahabah","منوعات"],
     ["تراتيل قصيرة متميزة","tarateel","منوعات"],
     ["إذاعة آيات السكينة","sakeenah","منوعات"],
@@ -332,127 +314,129 @@
       category,
       radio_url: u.startsWith("http") ? u : "https://qurango.net/radio/" + u
     }));
-    
 
-    const radio = document.getElementById("radio");
-    const currentStation = document.getElementById("currentStation");
-    const stationList = document.getElementById("stationList");
-    const message = document.getElementById("message");
-    const search = document.getElementById("stationSearch");
+  const radio = document.getElementById("radio");
+  const dockBtn = document.getElementById("dockBtn");
+  const dockTitle = document.getElementById("currentStation");
+  const dockStatus = document.getElementById("dockStatus");
+  const stationList = document.getElementById("stationList");
+  const message = document.getElementById("message");
+  const countEl = document.getElementById("count");
+  const search = document.getElementById("stationSearch");
 
-    let stations = [];
-    let playingButton = null;
+  const ICON_PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+  const EQ = '<span class="eq" aria-hidden="true"><b></b><b></b><b></b></span>';
 
-    function getStationsFromSource(source) {
-      const match = source.match(
-        /(?:const|let|var)\s+Stations\s*=\s*(\[[\s\S]*?\])\s*;/
-      );
+  let current = null;
 
-      if (!match) {
-        throw new Error("لم أجد قائمة Stations داخل ملف GitHub.");
-      }
+  function setStatus(text) { dockStatus.textContent = text; }
 
-      // يستخرج بيانات القائمة فقط من ملف الإذاعات
-      return new Function('"use strict"; return (' + match[1] + ');')();
+  function setMediaInfo(title) {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title, artist: "إذاعات القرآن الكريم", album: "بث مباشر" });
+      navigator.mediaSession.setActionHandler("play", () => radio.play());
+      navigator.mediaSession.setActionHandler("pause", () => radio.pause());
+    } catch (e) {}
+  }
+
+  function fail() {
+    setStatus("تعذّر التشغيل؛ قد يكون رابط هذه الإذاعة متوقفًا.");
+    refresh();
+  }
+
+  function toggle(station) {
+    if (current && current.id === station.id) {
+      if (radio.paused) radio.play().catch(fail);
+      else radio.pause();
+      return;
     }
+    current = station;
+    radio.src = station.radio_url;
+    radio.load();
+    setMediaInfo(station.name);
+    setStatus("جاري التحميل…");
+    radio.play().catch(fail);
+    refresh();
+  }
 
-    function renderStations(query = "") {
-      stationList.replaceChildren();
+  function isLive(station) {
+    return !!current && current.id === station.id && !radio.paused;
+  }
 
-      const filtered = stations.filter(station => {
-        const text = [
-          station.name,
-          station.category,
-          station.radio_name
-        ].filter(Boolean).join(" ").toLowerCase();
-
-        return text.includes(query.trim().toLowerCase());
-      });
-
-      if (!filtered.length) {
-        message.textContent = "مفيش إذاعات مطابقة للبحث.";
-        return;
-      }
-
-      message.textContent = "";
-
-      filtered.forEach(station => {
-        const streamUrl = station.radio_url || station.url || station.stream || "";
-
-        const card = document.createElement("article");
-        card.className = "station-card";
-
-        const info = document.createElement("div");
-
-        const name = document.createElement("div");
-        name.className = "station-name";
-        name.textContent = station.name || station.radio_name || "إذاعة قرآن كريم";
-
-        const category = document.createElement("small");
-        category.className = "station-category";
-        category.textContent = station.category || "إذاعة قرآنية";
-
-        info.append(name, category);
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = streamUrl ? "▶ تشغيل" : "غير متاح";
-        button.disabled = !streamUrl;
-
-        button.addEventListener("click", async () => {
-          if (playingButton && playingButton !== button) {
-            playingButton.textContent = "▶ تشغيل";
-          }
-
-          if (radio.dataset.stream === streamUrl && !radio.paused) {
-            radio.pause();
-            button.textContent = "▶ تشغيل";
-            currentStation.textContent = "تم إيقاف: " + name.textContent;
-            return;
-          }
-
-          radio.dataset.stream = streamUrl;
-          radio.src = streamUrl;
-          radio.load();
-
-          currentStation.textContent = "جاري تشغيل: " + name.textContent;
-          playingButton = button;
-
-          try {
-            await radio.play();
-            button.textContent = "Ⅱ إيقاف";
-          } catch (error) {
-            button.textContent = "▶ تشغيل";
-            currentStation.textContent =
-              "تعذّر تشغيل هذه الإذاعة؛ قد يكون رابطها متوقفًا.";
-          }
-        });
-
-        card.append(info, button);
-        stationList.appendChild(card);
-      });
+  function refresh() {
+    const playingNow = !!current && !radio.paused;
+    for (const li of stationList.children) {
+      const station = Stations.find(s => s.id === li.dataset.id);
+      const on = !!current && current.id === station.id;
+      const live = on && playingNow;
+      const btn = li.querySelector(".play");
+      li.classList.toggle("on", on);
+      li.classList.toggle("live", live);
+      btn.setAttribute("aria-pressed", String(live));
+      btn.innerHTML = live ? ICON_PAUSE : ICON_PLAY;
+      btn.setAttribute("aria-label", (live ? "إيقاف " : "تشغيل ") + station.name);
     }
+    dockBtn.disabled = !current;
+    dockBtn.innerHTML = playingNow ? ICON_PAUSE : ICON_PLAY;
+    dockBtn.setAttribute("aria-label", playingNow ? "إيقاف" : "تشغيل");
+    dockTitle.textContent = current ? current.name : "اختر إذاعة من القائمة";
+    if (!current) setStatus("");
+  }
 
-    search.addEventListener("input", () => renderStations(search.value));
+  function render(query = "") {
+    const q = query.trim().toLowerCase();
+    const list = Stations.filter(s => (s.name + " " + s.category).toLowerCase().includes(q));
+    stationList.replaceChildren();
+    countEl.textContent = list.length + " إذاعة";
+    message.textContent = list.length ? "" : "مفيش إذاعات مطابقة للبحث.";
 
-    radio.addEventListener("pause", () => {
-      if (playingButton) playingButton.textContent = "▶ تشغيل";
-    });
+    for (const station of list) {
+      const li = document.createElement("li");
+      li.className = "row";
+      li.dataset.id = station.id;
 
-    radio.addEventListener("playing", () => {
-      if (playingButton) playingButton.textContent = "Ⅱ إيقاف";
-    });
+      const btn = document.createElement("button");
+      btn.className = "play";
+      btn.type = "button";
+      btn.addEventListener("click", () => toggle(station));
 
-    function loadStations() {
-      stations = Stations;
-      renderStations();
-      currentStation.textContent = "اختار إذاعة من القائمة";
+      const info = document.createElement("div");
+      info.className = "info";
+      const nameLine = document.createElement("div");
+      nameLine.className = "name-line";
+      nameLine.innerHTML = EQ;
+      const name = document.createElement("p");
+      name.className = "name";
+      name.textContent = station.name;
+      nameLine.appendChild(name);
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = station.category;
+      info.append(nameLine, meta);
+
+      li.append(btn, info);
+      stationList.appendChild(li);
     }
+    refresh();
+  }
 
-    loadStations();
-  </script>
+  radio.addEventListener("playing", () => { setStatus("يُبث الآن"); refresh(); });
+  radio.addEventListener("pause", () => { if (current) setStatus("متوقف مؤقتًا"); refresh(); });
+  radio.addEventListener("waiting", () => { if (current) setStatus("جاري التحميل…"); });
+  radio.addEventListener("error", () => { if (current) fail(); });
+  dockBtn.addEventListener("click", () => { if (current) toggle(current); });
+  search.addEventListener("input", () => render(search.value));
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  render();
+</script>
 </div>
-</div>
+
 <div id="pane-azkar" hidden>
   <iframe title="الأذكار" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
@@ -460,92 +444,99 @@
 &lt;meta charset=&quot;UTF-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;title&gt;الأذكار&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
 &lt;style&gt;
   :root {
-    --paper: #f5f2e9;
-    --ink: #1d2923;
-    --green: #345b48;
-    --muted: #777b70;
-    --line: #dcd9cf;
-    --white: #fffef9;
-    --done: #e4efe7;
+    --paper: #f6f1e7; --surface: #fffcf5; --soft: #ece6d8;
+    --ink: #17231d; --ink-2: #4b5a52; --ink-3: #7b877f;
+    --emerald: #1f4d3c; --on-emerald: #ffffff;
+    --line: #e2d9c6; --brass: #a9793a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=&quot;light&quot;]) {
+      --paper: #0f1612; --surface: #17211c; --soft: #1b2820;
+      --ink: #ebe6d6; --ink-2: #b7c1b9; --ink-3: #8b978f;
+      --emerald: #8cc2a7; --on-emerald: #0f1612; --line: #26332b; --brass: #d7a95c;
+    }
   }
   * { box-sizing: border-box; }
+  html, body { background: var(--paper); }
   body {
-    margin: 0;
-    background: var(--paper);
+    margin: 0; padding-bottom: 24px;
     color: var(--ink);
-    font-family: Tahoma, Arial, sans-serif;
-    line-height: 1.8;
+    font-family: &quot;IBM Plex Sans Arabic&quot;, Tahoma, sans-serif;
+    font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { width: min(780px, 92%); margin: auto; }
-  header { padding: 24px 0 8px; text-align: center; }
-  h1 { margin: 0; font-size: 26px; font-weight: 500; color: var(--green); }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: min(720px, 92%); margin: auto; }
+
+  header.wrap { padding: 26px 0 4px; }
+  h1 { font-family: Amiri, serif; font-size: 36px; font-weight: 700; line-height: 1.2; margin: 0; }
+  .lede { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
 
   #categoryPicker {
-    width: 100%;
-    margin: 16px 0 10px;
-    padding: 12px;
-    border: 1px solid var(--line);
-    background: var(--white);
-    font: inherit;
-    font-size: 16px;
-    color: var(--ink);
+    width: 100%; height: 46px; margin: 20px 0 14px; padding: 0 14px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); color: var(--ink); font-size: 15px;
   }
+  #categoryPicker:focus { outline: none; border-color: var(--emerald); }
+
   .progress {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; color: var(--ink-2);
   }
   .reset {
-    background: none;
-    border: 0;
-    color: var(--green);
-    font: inherit;
-    cursor: pointer;
-    text-decoration: underline;
+    background: none; border: 0; padding: 4px 0; cursor: pointer;
+    color: var(--emerald); font-size: 14px;
+    text-decoration: underline; text-underline-offset: 3px;
   }
-  .bar { height: 6px; background: var(--line); margin-bottom: 16px; }
-  .bar-fill { height: 100%; width: 0%; background: var(--green); transition: width .3s; }
+  .bar { height: 4px; border-radius: 4px; background: var(--soft); margin: 10px 0 14px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: var(--emerald); transition: width .4s ease; }
 
-  .card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    padding: 18px;
-    margin-bottom: 12px;
-    transition: background .2s;
+  #list { border-top: 1px solid var(--line); }
+  .card { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .text {
+    font-family: Amiri, &quot;Traditional Arabic&quot;, serif;
+    font-size: 23px; line-height: 2; margin: 0 0 6px;
   }
-  .card.done { background: var(--done); }
-  .text { font-size: 19px; margin: 0 0 10px; line-height: 2; }
-  .desc { color: var(--muted); font-size: 14px; margin: 6px 0; }
-  .ref { color: var(--green); font-size: 13px; margin: 6px 0; }
+  .desc { color: var(--ink-2); font-size: 14px; margin: 8px 0 0; }
+  .ref { color: var(--ink-3); font-size: 13px; margin: 6px 0 0; }
   .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; margin-top: 14px;
   }
-  .count { color: var(--muted); font-size: 14px; }
+  .count { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .card.done .count { color: var(--emerald); }
   .tap {
-    padding: 10px 18px;
-    border: 0;
-    background: var(--green);
-    color: white;
-    font: inherit;
-    cursor: pointer;
+    min-width: 128px; height: 42px; padding: 0 18px;
+    border: 0; border-radius: 999px;
+    background: var(--emerald); color: var(--on-emerald);
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: transform .1s ease;
   }
-  .tap:disabled { background: var(--muted); cursor: default; }
-  .empty { color: var(--muted); text-align: center; padding: 30px 0; }
+  .tap:active { transform: scale(.97); }
+  .tap:disabled { background: var(--soft); color: var(--emerald); cursor: default; }
+  .empty { color: var(--ink-3); text-align: center; padding: 40px 0; }
+  footer { text-align: center; color: var(--ink-3); font-size: 13px; padding: 28px 0 0; }
 
-  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0; }
+  .card.current { box-shadow: inset 3px 0 0 var(--brass); }
+  .card.arrive { animation: arrive 1.2s ease; }
+  @keyframes arrive {
+    from { background: color-mix(in srgb, var(--brass) 16%, transparent); }
+    to   { background: transparent; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;header class=&quot;wrap&quot;&gt;&lt;h1&gt;الأذكار&lt;/h1&gt;&lt;/header&gt;
+&lt;header class=&quot;wrap&quot;&gt;&lt;h1&gt;الأذكار&lt;/h1&gt;&lt;p class=&quot;lede&quot;&gt;اضغط على العدّاد بعد كل ذكر.&lt;/p&gt;&lt;/header&gt;
 
 &lt;main class=&quot;wrap&quot;&gt;
   &lt;select id=&quot;categoryPicker&quot;&gt;&lt;/select&gt;
@@ -1477,6 +1468,11 @@ const barFill = document.getElementById(&quot;barFill&quot;);
 
 const categories = Object.keys(AZKAR);
 let current = categories[0];
+let pendingFocus = null;
+
+function vibrateTick() {
+  try { if (navigator.vibrate) navigator.vibrate([18, 30, 18]); } catch (e) {}
+}
 
 function storageKey(cat) {
   return &quot;azkar_progress_&quot; + cat;
@@ -1525,6 +1521,7 @@ function render() {
   }
 
   let doneCount = 0;
+  const firstOpen = items.findIndex((it, k) =&gt; Math.min(state[k] || 0, target(it)) &lt; target(it));
 
   items.forEach((item, i) =&gt; {
     const total = target(item);
@@ -1533,7 +1530,7 @@ function render() {
     if (finished) doneCount++;
 
     const card = document.createElement(&quot;div&quot;);
-    card.className = &quot;card&quot; + (finished ? &quot; done&quot; : &quot;&quot;);
+    card.className = &quot;card&quot; + (finished ? &quot; done&quot; : &quot;&quot;) + (i === firstOpen ? &quot; current&quot; : &quot;&quot;);
 
     const text = document.createElement(&quot;p&quot;);
     text.className = &quot;text&quot;;
@@ -1570,8 +1567,13 @@ function render() {
     btn.disabled = finished;
     btn.addEventListener(&quot;click&quot;, () =&gt; {
       const s = loadState(current);
+      const wasDone = Math.min(s[i] || 0, total) &gt;= total;
       s[i] = Math.min((s[i] || 0) + 1, total);
       saveState(current, s);
+      if (!wasDone &amp;&amp; s[i] &gt;= total) {
+        vibrateTick();
+        pendingFocus = items.findIndex((it, k) =&gt; k &gt; i &amp;&amp; Math.min(s[k] || 0, target(it)) &lt; target(it));
+      }
       render();
     });
 
@@ -1579,6 +1581,16 @@ function render() {
     card.appendChild(row);
     listEl.appendChild(card);
   });
+
+  if (pendingFocus !== null &amp;&amp; pendingFocus &gt;= 0) {
+    const el = listEl.children[pendingFocus];
+    if (el) {
+      el.classList.add(&quot;arrive&quot;);
+      const reduce = window.matchMedia &amp;&amp; window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+      requestAnimationFrame(() =&gt; el.scrollIntoView({ behavior: reduce ? &quot;auto&quot; : &quot;smooth&quot;, block: &quot;center&quot; }));
+    }
+  }
+  pendingFocus = null;
 
   progressText.textContent = &quot;أتممت &quot; + doneCount + &quot; من &quot; + items.length;
   barFill.style.width = (doneCount / items.length * 100) + &quot;%&quot;;
