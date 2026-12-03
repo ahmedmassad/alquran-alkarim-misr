@@ -1,8 +1,8 @@
 // Service Worker: يخزّن واجهة التطبيق فقط (network-first) ليفتح بدون نت.
 // روابط البث (cross-origin) لا تُعترض أبدًا.
-const CACHE = "quran-radio-v1";
+const CACHE = "quran-radio-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest",
-               "icons/icon-192.png", "icons/icon-512.png"];
+               "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

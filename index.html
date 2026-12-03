@@ -3,14 +3,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>إذاعات القرآن الكريم</title>
-<meta name="theme-color" content="#1f4d3c">
+<meta name="theme-color" content="#173f35">
+<meta name="description" content="استمع إلى إذاعات القرآن الكريم وتلاوات القراء والأذكار في مكان واحد.">
+<meta name="application-name" content="القرآن الكريم">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="القرآن الكريم">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -176,11 +179,87 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+
+  /* Refined visual layer */
+  :root { --paper:#f4f2eb; --surface:#fffefa; --soft:#e8eee8; --ink:#172b24;
+    --ink-2:#607168; --ink-3:#8b9990; --emerald:#174d3d; --on-emerald:#fff;
+    --brass:#b88a45; --line:#e3e8df; }
+  body { background:
+    radial-gradient(ellipse at 85% 0%, rgba(184,138,69,.10), transparent 34rem),
+    var(--paper); }
+  .top { background:rgba(250,250,246,.88); border-bottom-color:rgba(23,77,61,.10); }
+  .top-in { height:68px; }
+  .brand-wrap { display:flex; align-items:center; gap:10px; min-width:0; }
+  .brand-icon { width:42px; height:42px; border-radius:12px; object-fit:cover;
+    box-shadow:0 4px 14px rgba(23,43,36,.14); }
+  .brand { font-size:23px; letter-spacing:-.3px; }
+  .live { padding:6px 11px; border-radius:99px; background:#e9f2eb; color:#285b46; font-weight:600; }
+  .live::before { box-shadow:0 0 0 4px rgba(184,138,69,.14); }
+  .seg { margin-bottom:10px; padding:5px; border-radius:14px; background:#e8ede7; }
+  .seg button { border-radius:11px; font-weight:600; padding:10px 12px; }
+  .seg button.active { background:#fff; color:#174d3d; box-shadow:0 2px 8px rgba(23,43,36,.08); }
+  .wrap { width:min(760px, 92%); }
+  .hero { position:relative; overflow:hidden; margin-top:22px; padding:30px 24px 28px;
+    border:1px solid rgba(255,255,255,.16); border-radius:24px;
+    color:#fff; background:linear-gradient(120deg,#143e33 0%,#235c49 58%,#537665 100%);
+    box-shadow:0 14px 32px rgba(22,64,49,.14); }
+  .hero::after { content:""; position:absolute; width:210px; height:210px; left:-52px; top:-78px;
+    border:1px solid rgba(255,255,255,.16); border-radius:50%;
+    box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025); }
+  .hero h1 { position:relative; z-index:1; font-size:clamp(36px,8vw,50px); }
+  .hero .lede { position:relative; z-index:1; color:rgba(255,255,255,.82); margin-top:8px; }
+  .section-head { margin-top:30px; align-items:center; }
+  h2 { font-size:28px; }
+  #count { padding:5px 10px; border-radius:99px; background:#e7ede7; color:#52685c; }
+  .search { margin-top:16px; }
+  #stationSearch { height:52px; border-radius:15px; background:#fff; border-color:#e0e6de;
+    box-shadow:0 4px 14px rgba(23,43,36,.035); }
+  .list { display:grid; gap:8px; margin-top:16px; }
+  .row { border:1px solid var(--line); border-radius:16px; padding:12px 13px;
+    background:rgba(255,254,250,.92); gap:13px; transition:transform .18s,border-color .18s,box-shadow .18s; }
+  .row:hover { transform:translateY(-1px); border-color:#b9cbbd; box-shadow:0 7px 18px rgba(23,43,36,.055); }
+  .row.on { border-color:rgba(184,138,69,.55); background:#fffdf7; }
+  .row.on::before { inset-inline-start:-1px; top:12px; bottom:12px; width:3px; }
+  .play { width:46px; height:46px; flex-basis:46px; border:0; background:#edf3ed; color:#174d3d; }
+  .play[aria-pressed="true"] { background:#174d3d; color:#fff; }
+  .name { font-size:20px; }
+  .meta { color:#829087; }
+  .dock { background:rgba(255,254,250,.96); border-top-color:#e2e8df;
+    padding:13px 16px calc(13px + env(safe-area-inset-bottom)); }
+  .dock-in { max-width:760px; }
+  .dock-btn { box-shadow:0 5px 14px rgba(23,77,61,.20); }
+  .dock-title { font-size:19px; }
+  .colophon { padding-bottom:10px; }
+  @media (max-width:480px) {
+    .top-in { height:62px; }
+    .brand-icon { width:38px; height:38px; }
+    .brand { font-size:21px; }
+    .hero { margin-top:16px; padding:26px 19px; border-radius:20px; }
+    .row { padding:11px 10px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper:#101a15; --surface:#17231c; --soft:#1c2c23;
+      --ink:#eef2e9; --ink-2:#b9c7bd; --ink-3:#8b9b90; --emerald:#8fc5a8;
+      --on-emerald:#102017; --brass:#d6ae68; --line:#293a30; }
+    :root:not([data-theme="light"]) body { background:radial-gradient(ellipse at 85% 0%,rgba(79,123,94,.12),transparent 34rem),var(--paper); }
+    :root:not([data-theme="light"]) .top { background:rgba(16,26,21,.9); }
+    :root:not([data-theme="light"]) .live { background:#20372a; color:#c6e1cd; }
+    :root:not([data-theme="light"]) .seg { background:#1b2b22; }
+    :root:not([data-theme="light"]) .seg button.active { background:#25372c; color:#e9f2e9; }
+    :root:not([data-theme="light"]) #count { background:#1d3025; color:#b5c8b9; }
+    :root:not([data-theme="light"]) #stationSearch,
+    :root:not([data-theme="light"]) .row { background:#17231c; border-color:#293a30; }
+    :root:not([data-theme="light"]) .row.on { background:#20291f; }
+    :root:not([data-theme="light"]) .play { background:#23372a; color:#b9dfc5; }
+    :root:not([data-theme="light"]) .play[aria-pressed="true"] { background:#8fc5a8; color:#102017; }
+    :root:not([data-theme="dark"]) .hero { color:#fff; }
+  }
+
 </style>
 </head><body>
 <header class="top">
   <div class="top-in">
-    <span class="brand">إذاعات القرآن الكريم</span>
+    <div class="brand-wrap"><img class="brand-icon" src="icons/icon-192.png" alt="شعار القرآن الكريم"><span class="brand">القرآن الكريم</span></div>
     <span class="live">بث مباشر</span>
   </div>
   <nav class="seg" role="tablist">
