@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>إذاعات القرآن الكريم</title>
 <meta name="theme-color" content="#173f35">
 <meta name="description" content="استمع إلى إذاعات القرآن الكريم وتلاوات القراء والأذكار في مكان واحد.">
@@ -255,6 +255,9 @@
     :root:not([data-theme="dark"]) .hero { color:#fff; }
   }
 
+  /* منع تكبير الصفحة بإصبعين والنقر المزدوج */
+  html, body { touch-action: pan-x pan-y; overflow-x: hidden; }
+  button, a, select, input, [role="button"] { touch-action: manipulation; }
 </style>
 </head><body>
 <header class="top">
@@ -1706,5 +1709,10 @@ render();
     tabRadio.addEventListener("click", () => show("radio"));
     tabAzkar.addEventListener("click", () => show("azkar"));
   })();
+</script>
+<script>
+  /* منع التكبير بإصبعين على iPhone (Safari) وغيره */
+  ['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, {passive:false});
 </script>
 </body></html>
